@@ -7,8 +7,8 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.catalog import list_images, list_styles
-from lib.config import STYLES_DIR, load_style, resolve_style_path
+from scrivener.catalog import list_images, list_styles
+from scrivener.config import STYLES_DIR, load_style, resolve_style_path
 
 
 # -- list_styles --
@@ -129,7 +129,7 @@ def test_load_style_cpp_al_palette_resolved():
 # -- circular inheritance --
 
 def test_circular_inheritance(tmp_path, monkeypatch):
-    monkeypatch.setattr("lib.config.STYLES_DIR", tmp_path)
+    monkeypatch.setattr("scrivener.config.STYLES_DIR", tmp_path)
     circ = tmp_path / "circ.yaml"
     circ.write_text("inherits: circ\nname: Self\n", encoding="utf-8")
     with pytest.raises(ValueError, match="circular"):

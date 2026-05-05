@@ -21,8 +21,8 @@ from reportlab.platypus import (
     XPreformatted,
 )
 
-from lib.flowables import AccentBox, TitleEnd
-from lib.renderer import ASTRenderer
+from scrivener.flowables import AccentBox, TitleEnd
+from scrivener.renderer import ASTRenderer
 
 
 @pytest.fixture
@@ -296,7 +296,7 @@ def test_render_table(renderer):
 
 
 def test_list_in_blockquote_uses_blockquote_fg(renderer):
-    from lib.colors import parse_color
+    from scrivener.colors import parse_color
     tok = {
         "type": "list",
         "attrs": {"ordered": True},
@@ -631,8 +631,8 @@ def test_fm_value_special_chars(renderer):
 def test_build_front_matter_with_fields(font_registered, tmp_path):
     """Use cpp-al style which has front_matter.fields defined."""
     import copy
-    from lib.config import load_style, resolve_style_path
-    from lib.colors import resolve_colors
+    from scrivener.config import load_style, resolve_style_path
+    from scrivener.colors import resolve_colors
 
     style = copy.deepcopy(load_style(resolve_style_path("cpp-al")))
     resolve_colors(style, None)
@@ -673,8 +673,8 @@ def _fm_cell_values(flows):
 def test_intent_transform_info(font_registered, tmp_path):
     """intent: info renders as 'Inform' via transform."""
     import copy
-    from lib.config import load_style, resolve_style_path
-    from lib.colors import resolve_colors
+    from scrivener.config import load_style, resolve_style_path
+    from scrivener.colors import resolve_colors
 
     style = copy.deepcopy(load_style(resolve_style_path("cpp-al")))
     resolve_colors(style, None)
@@ -692,8 +692,8 @@ def test_intent_transform_info(font_registered, tmp_path):
 def test_intent_transform_ask(font_registered, tmp_path):
     """intent: ask renders as 'Ask' via transform."""
     import copy
-    from lib.config import load_style, resolve_style_path
-    from lib.colors import resolve_colors
+    from scrivener.config import load_style, resolve_style_path
+    from scrivener.colors import resolve_colors
 
     style = copy.deepcopy(load_style(resolve_style_path("cpp-al")))
     resolve_colors(style, None)
@@ -710,8 +710,8 @@ def test_intent_transform_ask(font_registered, tmp_path):
 def test_front_matter_field_order_matches_style(font_registered, tmp_path):
     """Fields render in style YAML order regardless of fm dict insertion order."""
     import copy
-    from lib.config import load_style, resolve_style_path
-    from lib.colors import resolve_colors
+    from scrivener.config import load_style, resolve_style_path
+    from scrivener.colors import resolve_colors
 
     style = copy.deepcopy(load_style(resolve_style_path("cpp-al")))
     resolve_colors(style, None)

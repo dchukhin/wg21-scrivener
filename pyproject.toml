@@ -1,0 +1,35 @@
+[project]
+name = "scrivener"
+version = "0.1.0"
+description = "Markdown to PDF/HTML converter for WG21 papers"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    {name = "Mungo Gill"},
+    {name = "Vinnie Falco"},
+]
+dependencies = [
+    "mistune>=3.0",
+    "pyyaml>=6.0",
+    "reportlab>=4.0",
+    "Pillow>=10.0",
+    "beautifulsoup4>=4.12",
+    "pygments>=2.17",
+]
+
+[project.optional-dependencies]
+mermaid = ["merm"]
+svg = ["svglib"]
+fonts = ["fonttools"]
+all = ["scrivener[mermaid,svg,fonts]"]
+test = ["pytest"]
+
+[project.scripts]
+scrivener = "scrivener.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scrivener"]

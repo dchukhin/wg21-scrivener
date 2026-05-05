@@ -13,8 +13,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from lib.config import load_style, resolve_style_path
-from lib.css import generate_css, su, _su_abs
+from scrivener.config import load_style, resolve_style_path
+from scrivener.css import generate_css, su, _su_abs
 
 
 @pytest.fixture
@@ -68,7 +68,7 @@ class TestGenerateCss:
         assert "--u: 1em" in article_block
 
     def test_contains_color_vars(self, style):
-        from lib.colors import resolve_colors
+        from scrivener.colors import resolve_colors
         resolve_colors(style, None)
         css = generate_css(style)
         assert "--accent:" in css

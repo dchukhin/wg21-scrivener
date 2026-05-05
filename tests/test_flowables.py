@@ -6,7 +6,7 @@ from unittest.mock import MagicMock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.flowables import PageChrome
+from scrivener.flowables import PageChrome
 
 
 def _make_style(body_size=11):

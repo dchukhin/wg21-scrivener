@@ -1,21 +1,16 @@
 """Shared test fixtures for scrivener test suite."""
 
 import copy
-import sys
-from pathlib import Path
 
 import pytest
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-
-from lib.config import load_style, resolve_style_path
-from lib.font_manifest import (
+from scrivener.config import load_style, resolve_style_path
+from scrivener.font_manifest import (
     ensure_fonts_downloaded,
     load_font_manifest,
     resolve_font_files,
 )
-from lib.fonts import (
+from scrivener.fonts import (
     build_body_cmap,
     register_families,
     register_fonts,

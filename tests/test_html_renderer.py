@@ -13,8 +13,8 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from lib.config import load_style, resolve_style_path
-from lib.html_renderer import HTMLRenderer
+from scrivener.config import load_style, resolve_style_path
+from scrivener.html_renderer import HTMLRenderer
 
 
 @pytest.fixture

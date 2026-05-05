@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.colors import (
+from scrivener.colors import (
     _FALLBACK_ACCENT,
     derive_mid,
     hex_to_hsl,

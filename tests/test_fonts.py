@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import lib.fonts as fonts_mod
+import scrivener.fonts as fonts_mod
 
 
 def test_resolve_raises_without_fonts_dir(monkeypatch):

@@ -3,3 +3,10 @@ __pycache__/
 *.pyc
 .fonts/
 .out/
+
+# Python build artifacts
+*.egg-info/
+build/
+dist/
+.venv/
+.tox/

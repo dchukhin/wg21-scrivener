@@ -12,9 +12,9 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.builder import build_pdf
-from lib.colors import resolve_colors
-from lib.config import load_style, resolve_style_path
+from scrivener.builder import build_pdf
+from scrivener.colors import resolve_colors
+from scrivener.config import load_style, resolve_style_path
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
 

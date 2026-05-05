@@ -25,9 +25,9 @@ import json
 import sys
 from pathlib import Path
 
-from lib.builder import build_pdf
-from lib.catalog import list_styles
-from lib.config import (
+from scrivener.builder import build_pdf
+from scrivener.catalog import list_styles
+from scrivener.config import (
     PROJECT_ROOT,
     apply_options,
     load_style,
@@ -94,7 +94,7 @@ def main():
     style = load_style(style_path)
 
     if args.build_css:
-        from lib.html_builder import build_css
+        from scrivener.html_builder import build_css
         out = Path(args.output) if args.output else None
         result = build_css(style, output_path=out)
         print(f"  ok: {result}")
@@ -151,7 +151,7 @@ def main():
     for md_file, out_file in zip(md_files, outputs):
         try:
             if args.fmt == "html":
-                from lib.html_builder import build_html
+                from scrivener.html_builder import build_html
                 result = build_html(md_file, out_file, cli_cfg, style,
                                     mode=args.html_mode,
                                     inline_css=args.inline_css)

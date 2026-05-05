@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from reportlab.platypus import Paragraph, Spacer
 from reportlab.lib.styles import ParagraphStyle
 
-from lib.renderer import ASTRenderer
+from scrivener.renderer import ASTRenderer
 
 
 # -- _nobr_numbers --
@@ -198,7 +198,7 @@ def test_keep_short_before_boxes_one_line():
     r = _make_renderer()
     r.style = {"body_size": 10, "line_height": 1.85}
     r.content_width = 468
-    from lib.config import PAGE_CONFIGS
+    from scrivener.config import PAGE_CONFIGS
     pc = PAGE_CONFIGS["a4"]
     r._page_h = pc["size"][1] - 2 * pc["margin"]
 
@@ -218,7 +218,7 @@ def test_keep_short_before_boxes_multi_line():
     r = _make_renderer()
     r.style = {"body_size": 10, "line_height": 1.85}
     r.content_width = 468
-    from lib.config import PAGE_CONFIGS
+    from scrivener.config import PAGE_CONFIGS
     pc = PAGE_CONFIGS["a4"]
     r._page_h = pc["size"][1] - 2 * pc["margin"]
 

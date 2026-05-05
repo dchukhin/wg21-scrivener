@@ -14,12 +14,13 @@ from reportlab.lib.pagesizes import (
 )
 from reportlab.lib.units import mm
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-STYLES_DIR = PROJECT_ROOT / "styles"
-IMAGES_DIR = PROJECT_ROOT / "images"
-FONTS_DIR = PROJECT_ROOT / ".fonts"
-CSS_DIR = PROJECT_ROOT / "css"
-MANIFEST_PATH = PROJECT_ROOT / "fonts.yaml"
+PACKAGE_ROOT = Path(__file__).resolve().parent
+PROJECT_ROOT = PACKAGE_ROOT
+STYLES_DIR = PACKAGE_ROOT / "styles"
+IMAGES_DIR = PACKAGE_ROOT / "images"
+FONTS_DIR = PACKAGE_ROOT / ".fonts"
+CSS_DIR = PACKAGE_ROOT / "css"
+MANIFEST_PATH = PACKAGE_ROOT / "fonts.yaml"
 
 _in = 72
 _mm20 = 20 * mm

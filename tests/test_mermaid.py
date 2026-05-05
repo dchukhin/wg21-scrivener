@@ -7,7 +7,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.mermaid import (
+from scrivener.mermaid import (
     draw_mermaid,
     _parse_and_layout,
     _polyline_midpoint,
