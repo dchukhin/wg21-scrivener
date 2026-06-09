@@ -492,6 +492,36 @@ An HTML table with code blocks in cells:
 </tr>
 </table>
 
-## 32. Final Section
+## 32. List Items with Block Content
+
+List items whose body is more than a one-line label. Each block below should
+render as its own block (paragraph, blockquote, or code), separated from the
+item label, not flattened inline onto it.
+
+1. A list item with a continuation paragraph.
+
+   The continuation paragraph should be its own block beneath the label, not
+   spliced onto the label line.
+
+2. A list item that contains a block quote.
+
+   > The block quote should render with the accent treatment, beneath the
+   > label, not as inline text.
+
+3. A list item that contains a fenced code block.
+
+   ```cpp
+   template <class T>
+   concept relocatable = std::is_trivially_relocatable_v<T>;
+   ```
+
+4. A feature-test macro in [version.syn] (this text matches the example from a paper:
+   a fenced code block wrapped in a block quote, inside the item):
+
+   > ```cpp
+   > #define __cpp_lib_ranges_set_view 20XXXXL
+   > ```
+
+## 33. Final Section
 
 This is the last section. It verifies that the document ends cleanly without trailing artifacts.

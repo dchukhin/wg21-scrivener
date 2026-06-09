@@ -8,6 +8,7 @@ import copy
 import sys
 from pathlib import Path
 
+import mistune
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,6 +16,11 @@ sys.path.insert(0, str(ROOT))
 
 from scrivener.config import load_style, resolve_style_path
 from scrivener.html_renderer import HTMLRenderer
+
+
+# Same parser configuration html_builder uses, so the list-item tokenization
+# the renderer sees in these tests matches production.
+_MD = mistune.create_markdown(renderer="ast", plugins=["strikethrough", "table"])
 
 
 @pytest.fixture
@@ -336,3 +342,131 @@ class TestFrontMatter:
 
     def test_render_toc_empty(self, renderer):
         assert renderer.render_toc() == ""
+
+class TestListItemBlockContent:
+    """
+    Block content inside a list item (block_quote, fenced code, table, a
+    trailing paragraph) is rendered through the block dispatch and preserved,
+    not flattened to inline text. The item's leading text stays the inline
+    label."""
+
+    def _md(self, renderer, src):
+        return renderer.render(_MD(src))
+
+    def test_item_blockquote_preserved(self, renderer):
+        """Blockquotes inside of a list item are preserved as a blockquote."""
+        html = self._md(renderer, "1. label\n\n   > quoted\n")
+        assert "<blockquote>" in html
+        assert "quoted" in html
+        # the blockquote sits inside the list item, after the label
+        assert html.index("label") < html.index("<blockquote>")
+
+    def test_item_fenced_code_preserved(self, renderer):
+        """Fenced code inside of a list item are preserved as a fenced code."""
+        html = self._md(renderer, "1. label\n\n   ```\n   code()\n   ```\n")
+        assert "<pre" in html and "<code" in html
+        assert "code()" in html
+
+    def test_item_blockquote_with_code_nested(self, renderer):
+        """A fenced synopsis inside a blockquote is preserved (source for this example is P3741R0)."""
+        html = self._md(
+            renderer,
+            "1. Add a feature-test macro:\n\n"
+            "   > ```\n   > #define __cpp_lib_x 1\n   > ```\n",
+        )
+        assert "<blockquote>" in html
+        assert "<pre" in html and "<code" in html
+        assert "__cpp_lib_x" in html
+        # code is inside the blockquote, which is inside the item
+        assert html.index("<blockquote>") < html.index("__cpp_lib_x")
+
+    def test_item_document_order_and_separation(self, renderer):
+        html = self._md(
+            renderer,
+            "1. x\n\n   ```\n   code\n   ```\n\n   > q\n",
+        )
+        assert html.index("code") < html.index("<blockquote>")  # source order
+        assert "<pre" in html and "<blockquote>" in html
+
+    def test_item_label_is_inline(self, renderer):
+        # The leading text is the inline label, not wrapped in its own <p>.
+        # (Single loose item -> the `paragraph and not parts` branch; the
+        # block_text/tight path is covered by test_tight_item_unchanged.)
+        html = self._md(renderer, "1. just a label\n")
+        assert "<li>just a label</li>" in html
+
+    def test_trailing_paragraph_becomes_block(self, renderer):
+        # First paragraph is the label; a second is a continuation <p> block.
+        html = self._md(renderer, "1. first\n\n   second\n")
+        assert "first" in html
+        assert "<p>second</p>" in html
+
+    def test_item_table_is_rendered(self, renderer):
+        # A table is a list-item block type that dispatches to _render_table
+        # (not block_quote/block_code). Markdown does not nest a GFM table
+        # under a list item, so build the AST directly to guard the dispatch.
+        tok = {
+            "type": "list",
+            "attrs": {"ordered": False},
+            "children": [
+                {
+                    "type": "list_item",
+                    "children": [
+                        {
+                            "type": "block_text",
+                            "children": [{"type": "text", "raw": "label"}],
+                        },
+                        {
+                            "type": "table",
+                            "children": [
+                                {
+                                    "type": "table_head",
+                                    "children": [
+                                        {
+                                            "type": "table_cell",
+                                            "children": [
+                                                {"type": "text", "raw": "Col"}
+                                            ],
+                                        }
+                                    ],
+                                },
+                                {
+                                    "type": "table_body",
+                                    "children": [
+                                        {
+                                            "type": "table_row",
+                                            "children": [
+                                                {
+                                                    "type": "table_cell",
+                                                    "children": [
+                                                        {"type": "text", "raw": "Cell"}
+                                                    ],
+                                                }
+                                            ],
+                                        }
+                                    ],
+                                },
+                            ],
+                        },
+                    ],
+                }
+            ],
+        }
+        html = renderer._render_token(tok)
+        assert "<table>" in html  # rendered as a table, not flattened
+        assert "<th>Col</th>" in html
+        assert "<td>Cell</td>" in html
+        assert "label" in html
+
+    def test_list_items_without_nested_content(self, renderer):
+        html = self._md(renderer, "- a\n- b\n")
+        assert "<li>a</li>" in html
+        assert "<li>b</li>" in html
+        assert "<blockquote>" not in html and "<p>" not in html
+
+    def test_nested_unordered_sublist(self, renderer):
+        html = self._md(renderer, "- a\n  - b\n")
+        # outer item carries a nested <ul> with the sub-item
+        assert "<ul>" in html
+        assert html.count("<ul>") == 2  # outer + nested
+        assert "<li>b</li>" in html

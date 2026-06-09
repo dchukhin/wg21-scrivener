@@ -206,11 +206,27 @@ class HTMLRenderer:
         for child in tok.get("children", []):
             parts = []
             for sub in child.get("children", []):
-                if sub.get("type") == "list":
+                sub_type = sub.get("type")
+                if sub_type == "blank_line":
+                    # Skip without appending. The "not parts" label test below
+                    # relies on this: parts stays empty until real content, so
+                    # the first paragraph is recognized as the leading label.
+                    # If blank_line ever appends (even ""), that test breaks and
+                    # every loose-list label would wrongly become a <p> block.
+                    continue
+                if sub_type == "list":
                     parts.append(self._render_list(sub))
+                elif sub_type == "block_text" or (sub_type == "paragraph" and not parts):
+                    # The item's leading text is the inline label (block_text in
+                    # a tight item, paragraph in a loose one). Rendered inline so
+                    # the common item stays <li>label...</li>.
+                    parts.append(self._inline_children(sub.get("children", [])))
                 else:
-                    text = self._inline_children(sub.get("children", []))
-                    parts.append(text)
+                    # Block content inside the item - a block_quote, fenced
+                    # block_code, table, or a trailing paragraph. Render through
+                    # the block dispatch so its structure is preserved instead
+                    # of being flattened to inline text.
+                    parts.append(self._render_token(sub))
             items.append(f"<li>{''.join(parts)}</li>")
         return f"<{tag}>\n" + "\n".join(items) + f"\n</{tag}>\n"
 
