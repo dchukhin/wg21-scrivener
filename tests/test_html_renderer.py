@@ -391,7 +391,7 @@ class TestListItemBlockContent:
     def test_item_label_is_inline(self, renderer):
         # The leading text is the inline label, not wrapped in its own <p>.
         # (Single loose item -> the `paragraph and not parts` branch; the
-        # block_text/tight path is covered by test_tight_item_unchanged.)
+        # block_text/tight path is covered by test_list_items_without_nested_content.)
         html = self._md(renderer, "1. just a label\n")
         assert "<li>just a label</li>" in html
 
